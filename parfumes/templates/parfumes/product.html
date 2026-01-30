@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+
+<div id="alert-placeholder"></div>
+<section>
+  <div class="product-container product-flex"  style="background-color: #F3F0EB !important;">
+    <div class="product-left">
+      <div class="main_image">
+        <img src="{{ parfume.image.url }}" class="slide product-img">
+      </div>
+    </div>
+    <div class="product-right">
+      <h1 class="product-name">{{parfume.name}}</h1>
+      <h3 class="product-name"  style="color: #9D5248 !important;"> 
+        {{parfume.brand_name}}</h3>
+      <div id="price-display">
+        {% if parfume.discount %}
+          <del> m. {{ variants.first.price }}</del>  <!-- Start with first variant's price as default -->
+          <span> m. {{ variants.first.sell_price }}</span>
+        {% else %}
+            m. {{ variants.first.price }}  <!-- Default to first variant -->
+        {% endif %}
+      </div>
+
+      <p class="product-description">
+        {{ parfume.description }}
+      </p>            
+			<div style="display: flex; align-items: center; margin-bottom: 20px;">
+				<h4 style="margin: 0 8px 0 0;">Görnüşi:</h4><p style="margin: 0;">{{ parfume.category }}</p>
+			</div>
+      
+
+    <form action="{% url "cart:add_to_cart" parfume.id %}" method='post' id="add-to-cart-form">
+
+      {% csrf_token %}
+      <label>Göwrümini saýlaň (ml):</label>
+      <select class="size_ml d-flex" name="size_ml" id="size_ml" required>
+        <option value="" disabled selected>Saýlaň...</option>
+        <option value="10">10ml</option>
+        <option value="20">20ml</option>
+        <option value="30">30ml</option>
+        <option value="50">50ml</option>
+
+      </select>
+      
+      <label class="quantity-title">Sany:</label>
+      <div class="quantity-container">
+        <div class='quantity-picker'>
+          <button type="button" class="quantity-btn minus">-</button>
+          <input type="number" name="quantity" id="quantity" value="1" min="1" readonly>
+          <button type="button" class="quantity-btn plus">+</button>
+        </div>
+      </div>
+      
+      <button type="submit" class="product-button">Sebede goş</button>
+    </form>
+
+    </div>
+  </div>
+</section>
+
+<script>
+// Wait for page to load
+document.addEventListener('DOMContentLoaded', function() {
+    // Find the select
+    var sizeSelect = document.getElementById('size_ml');
+    
+    // When you change the select
+    sizeSelect.addEventListener('change', function() {
+        var selectedSize = this.value;  // Get the size_ml like '20'
+        
+        if (selectedSize) {  // If something chosen
+            // Use Fetch to call the server
+            console.log('Fetching price for product {{ parfume.id }} and size ' + selectedSize)
+            fetch('/catalog/get-price/{{ parfume.id }}/' + selectedSize + '/', {
+                method: 'GET',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            }) 
+                .then(function(response) {
+                    // Check if ok 
+                    if (!response.ok) {
+                        throw new Error('Network error');
+                    }
+                    return response.json();  // Get JSON data
+                })
+                .then(function(data) {
+                    // Find the price display
+                    var priceDisplay = document.getElementById('price-display');
+                    
+                    if (data.error) {
+                        priceDisplay.innerHTML = 'Ýalňyşlyk: ölçeg tapylmady';
+                    } else if (data.has_discount) {
+                        // Show with discount
+                        priceDisplay.innerHTML = '<del> m. ' + data.original_price + '</del> <span> m. ' + data.price + '</span>';
+                    } else {
+                        // No discount
+                        priceDisplay.innerHTML = ' m. ' + data.price;
+                    }
+                })
+                .catch(function(error) {
+                    console.error('Error:', error);  // Show error in console
+                    document.getElementById('price-display').innerHTML = 'Bahany ýüklemekde ýalňyşlyk ýüze çykdy';
+                });
+        }
+    });
+});
+
+
+</script>
+{% endblock  %}

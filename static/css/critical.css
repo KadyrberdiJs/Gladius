@@ -1,0 +1,224 @@
+/**
+ * Critical CSS - Above-the-fold styles
+ * 
+ * This file contains only the CSS needed for the first visible screen.
+ * Load this inline in <head> for faster First Contentful Paint (FCP).
+ * 
+ * How to use:
+ * 1. Copy contents between START and END markers
+ * 2. Paste inside <style> tag in base.html <head>
+ * 3. Add 'media="print" onload="this.media=\'all\'"' to main style.css link
+ */
+
+/* ===== START CRITICAL CSS ===== */
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Playfair Display", serif;
+    font-size: 16px;
+    line-height: 2;
+    color: #757575;
+    background-color: #F7F5F1 !important;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Playfair Display", serif;
+    line-height: 1.2;
+    color: #2f2f2f;
+    margin: 25px 0;
+}
+
+a {
+    color: #9D5248;
+    text-decoration: none;
+    transition: 0.3s color ease-out;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Header */
+.top-content {
+    padding: 15px 0;
+    border-bottom: 1px solid #E0E0E0;
+}
+
+#header {
+    padding: 20px 0;
+    border-bottom: 1px solid #E0E0E0;
+    background-color: #f3f2ec;
+}
+
+.main-logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    width: 40px;
+    height: auto;
+}
+
+@media (min-width: 768px) {
+    .logo-img {
+        width: 60px;
+    }
+}
+
+/* Navigation */
+.stellarnav {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.menu-list {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-list .menu-item {
+    margin-bottom: 0;
+}
+
+.nav-link {
+    display: block;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    transition: color 0.15s ease-in-out;
+}
+
+/* Billboard/Hero */
+#billboard .main-slider {
+    padding: 80px 0;
+    padding-bottom: 0px;
+}
+
+.main-slider .slider-item {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}
+
+.main-slider .banner-content {
+    width: 35%;
+    margin-top: 60px;
+    margin-right: 175px;
+}
+
+.banner-content h2.banner-title {
+    font-size: 4.5em;
+    font-weight: 500;
+    color: #222;
+}
+
+/* Section Title */
+.section-title {
+    font-size: 3em;
+    font-weight: 500;
+    line-height: 1;
+    position: relative;
+    margin-bottom: 75px;
+}
+
+/* Product Grid */
+.product-image-container {
+    width: 100%;
+    height: 300px;
+    background: #F3F0EB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Buttons */
+.btn-accent-arrow {
+    background: none;
+    color: #9D5248;
+    border: 1px solid #9D5248;
+    border-radius: 6px;
+    padding: 12px 25px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+}
+
+/* Footer */
+.footer {
+    flex-shrink: 0;
+    background-color: #9D5248;
+    color: #fff;
+    padding: 10px 20px;
+}
+
+/* Container */
+.container {
+    width: 100%;
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+@media (min-width: 576px) {
+    .container {
+        max-width: 540px;
+    }
+}
+
+@media (min-width: 768px) {
+    .container {
+        max-width: 720px;
+    }
+}
+
+@media (min-width: 992px) {
+    .container {
+        max-width: 960px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+}
+
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1320px;
+    }
+}
+
+/* ===== END CRITICAL CSS ===== */

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="auth-page py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7 col-sm-10">
+                
+                <!-- Auth Card -->
+                <div class="auth-card">
+                    <!-- Header -->
+                    <div class="auth-header text-center">
+                        <div class="auth-icon mb-3">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9D5248" stroke-width="1.5">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <h1 class="auth-title">Giriş</h1>
+                        <div class="auth-divider"></div>
+                        <p class="auth-subtitle">Gladius-a hoş geldiňiz</p>
+                    </div>
+
+                    <!-- Error Messages -->
+                    {% if form.errors %}
+                        <div class="auth-error">
+                            {% for field in form %}
+                                {% for error in field.errors %}
+                                    <p>{{ error }}</p>
+                                {% endfor %}
+                            {% endfor %}
+                            {% for error in form.non_field_errors %}
+                                <p>Ulanyjy ady ýa-da paroly ýalňyş</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <!-- Login Form -->
+                    <form action="{% url 'user:login' %}" method="post" class="auth-form">
+                        {% csrf_token %}
+                        {% if request.GET.next %}
+                            <input type="hidden" name="next" value="{{ request.GET.next }}">
+                        {% endif %}
+                        
+                        <div class="form-group-luxury mb-4">
+                            <label for="username" class="form-label-luxury">Ulanyjy ady</label>
+                            <input type="text" 
+                                   class="form-input-luxury" 
+                                   name="username" 
+                                   id="username" 
+                                   placeholder="Ulanyjy adyny giriziň"
+                                   value="{% if form.username.value %}{{ form.username.value }}{% endif %}"
+                                   required>
+                        </div>
+                        
+                        <div class="form-group-luxury mb-4">
+                            <label for="password" class="form-label-luxury">Parol</label>
+                            <input type="password" 
+                                   class="form-input-luxury" 
+                                   name="password" 
+                                   id="password" 
+                                   placeholder="Paroly giriziň"
+                                   required>
+                        </div>
+                        
+                        <button type="submit" class="auth-submit-btn">
+                            Giriş
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </form>
+
+                    <!-- Footer -->
+                    <div class="auth-footer text-center">
+                        <span class="auth-footer-text">Hasabyňyz ýokmy?</span>
+                        <a href="{% url 'user:register' %}" class="auth-footer-link">Hasaba duruň</a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

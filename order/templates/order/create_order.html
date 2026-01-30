@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="order-page py-5">
+    <div class="container">
+        <!-- Order Header -->
+        <div class="order-header text-center mb-5">
+            <h1 class="order-title">Sargydy resmileşdirmek</h1>
+            <div class="order-divider"></div>
+            <p class="order-subtitle">Eltip bermek üçin maglumatlary giriziň</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-7">
+                <div class="order-form-wrapper">
+                    <form action="{% url 'order:create_order' %}" method="post" id="create_order_form" class="order-form">
+                        {% csrf_token %}
+                        
+                        <!-- Personal Information Section -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <span class="section-number">01</span>
+                                Şahsy maglumatlar
+                            </h3>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <div class="form-group-luxury">
+                                        <label for="id_username" class="form-label-luxury">Ady</label>
+                                        <input type="text" 
+                                               class="form-input-luxury" 
+                                               id="id_username"
+                                               name="first_name" 
+                                               value="{% if form.username.value %}{{ form.username.value }}{% endif %}"
+                                               placeholder="Adyňyzy giriziň"
+                                               required>
+                                        {% if form.username.errors %}
+                                            <div class="form-error">{{ form.username.errors.0 }}</div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-4">
+                                    <div class="form-group-luxury">
+                                        <label for="id_phone_number" class="form-label-luxury">Telefon</label>
+                                        <input type="tel" 
+                                               class="form-input-luxury" 
+                                               id="id_phone_number" 
+                                               name="phone_number"
+                                               value="{% if form.phone_number.value %}{{ form.phone_number.value }}{% endif %}"
+                                               placeholder="+993 XX XXX-XX-XX"
+                                               required>
+                                        {% if form.phone_number.errors %}
+                                            <div class="form-error">{{ form.phone_number.errors.0 }}</div>
+                                        {% endif %}
+                                        <div class="form-error" style="display: none" id="phone_number_error">
+                                            Telefon belgiňiz nädogry
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Delivery Section -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <span class="section-number">02</span>
+                                Eltip bermek usuly
+                            </h3>
+                            
+                            <div class="delivery-options mb-4">
+                                <label class="radio-option-luxury">
+                                    <input type="radio" name="requires_delivery" value="1" checked>
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-label">
+                                        <span class="radio-title">Kurýer arkaly eltip bermek</span>
+                                        <span class="radio-desc">Görkezilen salga eltip bereris</span>
+                                    </span>
+                                </label>
+                                
+                                <label class="radio-option-luxury">
+                                    <input type="radio" name="requires_delivery" value="0">
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-label">
+                                        <span class="radio-title">Özüm alyp gaýdýan</span>
+                                        <span class="radio-desc">Sargydy özüňiz alyp gaýdyň</span>
+                                    </span>
+                                </label>
+                            </div>
+                            
+                            <div class="form-group-luxury" id="deliveryAddressField">
+                                <label for="id_delivery_address" class="form-label-luxury">Eltip bermeli salgy</label>
+                                <textarea class="form-input-luxury form-textarea" 
+                                          id="id_delivery_address"
+                                          name="delivery_address" 
+                                          rows="3"
+                                          placeholder="Şäher, köçe, jaý, öý">{% if form.delivery_address.value %}{{ form.delivery_address.value }}{% endif %}</textarea>
+                                {% if form.delivery_address.errors %}
+                                    <div class="form-error">{{ form.delivery_address.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Payment Section -->
+                        
+
+                        <!-- Submit Button -->
+                        <div class="form-submit-section">
+                            <button type="submit" class="order-submit-btn">
+                                <span>Sargydy tassyklamak</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </button>
+                            
+                            <a href="{% url 'cart:cart-detail' %}" class="back-to-cart">
+                                ← Sebede dolanmak
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Toggle delivery address field based on delivery option
+    document.querySelectorAll('input[name="requires_delivery"]').forEach(function(radio) {
+        radio.addEventListener('change', function() {
+            const addressField = document.getElementById('deliveryAddressField');
+            if (this.value === '1') {
+                addressField.style.display = 'block';
+            } else {
+                addressField.style.display = 'none';
+            }
+        });
+    });
+</script>
+
+{% endblock %}

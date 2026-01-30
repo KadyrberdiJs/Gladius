@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="auth-page py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7 col-sm-10">
+                
+                <!-- Auth Card -->
+                <div class="auth-card">
+                    <!-- Header -->
+                    <div class="auth-header text-center">
+                        <div class="auth-icon mb-3">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9D5248" stroke-width="1.5">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="8.5" cy="7" r="4"></circle>
+                                <line x1="20" y1="8" x2="20" y2="14"></line>
+                                <line x1="23" y1="11" x2="17" y2="11"></line>
+                            </svg>
+                        </div>
+                        <h1 class="auth-title">Hasaba durmak</h1>
+                        <div class="auth-divider"></div>
+                        <p class="auth-subtitle">Gladius-da hasap açyň</p>
+                    </div>
+
+                    <!-- Registration Form -->
+                    <form action="{% url 'user:register' %}" method="post" class="auth-form">
+                        {% csrf_token %}
+                        
+                        <div class="form-group-luxury mb-4">
+                            <label for="username" class="form-label-luxury">Ulanyjy ady</label>
+                            <input type="text" 
+                                   class="form-input-luxury" 
+                                   name="username" 
+                                   id="username" 
+                                   placeholder="Ulanyjy adyny dörediň"
+                                   value="{% if form.username.value %}{{ form.username.value }}{% endif %}"
+                                   required>
+                            {% if form.username.errors %}
+                                <div class="form-error">{{ form.username.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group-luxury mb-4">
+                            <label for="email" class="form-label-luxury">Email</label>
+                            <input type="email" 
+                                   class="form-input-luxury" 
+                                   name="email" 
+                                   id="email" 
+                                   placeholder="youremail@example.com"
+                                   value="{% if form.email.value %}{{ form.email.value }}{% endif %}"
+                                   required>
+                            {% if form.email.errors %}
+                                <div class="form-error">{{ form.email.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group-luxury mb-4">
+                            <label for="password" class="form-label-luxury">Parol</label>
+                            <input type="password" 
+                                   class="form-input-luxury" 
+                                   name="password1" 
+                                   id="password" 
+                                   placeholder="Parol dörediň"
+                                   required>
+                            {% if form.password1.errors %}
+                                <div class="form-error">{{ form.password1.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group-luxury mb-4">
+                            <label for="confirmPassword" class="form-label-luxury">Paroly tassyklamak</label>
+                            <input type="password" 
+                                   class="form-input-luxury" 
+                                   name="password2" 
+                                   id="confirmPassword" 
+                                   placeholder="Paroly gaýtalaň"
+                                   required>
+                            {% if form.password2.errors %}
+                                <div class="form-error">{{ form.password2.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <button type="submit" class="auth-submit-btn">
+                            Hasap açmak
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </form>
+
+                    <!-- Footer -->
+                    <div class="auth-footer text-center">
+                        <span class="auth-footer-text">Eýýäm hasabyňyz barmy?</span>
+                        <a href="{% url 'user:login' %}" class="auth-footer-link">Giriş</a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
