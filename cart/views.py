@@ -31,16 +31,17 @@ class AddToCartView(CartMixin, View):
                 size_ml=size_ml
             )
         except ProductVariant.DoesNotExist:
+            product_variant.delete()
             return self.handle_response(
                 request, product, success=False,
-                message=f'Извините, {product.name} в {size_ml} ml не доступен.'
+                message=f'Bagyşlaň, {product.name} ({size_ml} ml) elýeterli däl.'
             )
 
         # Check stock (allow adding up to the available stock)
         if product_variant.stock_quantity < quantity:
             return self.handle_response(
                 request, product, success=False,
-                message=f'Извините, доступно только {product_variant.stock_quantity} единиц.'
+                message=f'Bagyşlaň, bary-ýogy {product_variant.stock_quantity} sany galdy.'
             )
 
         # Use transaction to ensure data consistency
@@ -62,7 +63,7 @@ class AddToCartView(CartMixin, View):
                 if product_variant.stock_quantity < quantity:
                     return self.handle_response(
                         request, product, success=False,
-                        message=f'Извините, на складе осталось только {product_variant.stock_quantity} единиц {product.name}.'
+                        message=f'Bagyşlaň, ambarda {product.name} üçin bary-ýogy {product_variant.stock_quantity} sany galdy.'
                     )
 
                 cart_item.quantity = new_quantity
@@ -75,7 +76,7 @@ class AddToCartView(CartMixin, View):
                 
                 return self.handle_response(
                     request, product, success=True,
-                    message=f"Товар обновлён."
+                    message=f"Haryt täzelendi."
                 )
             else:
                 product_variant.stock_quantity -= quantity
@@ -86,7 +87,7 @@ class AddToCartView(CartMixin, View):
                 
                 return self.handle_response(
                     request, product, success=True,
-                    message=f"Товар добавлен"
+                    message=f"Haryt goşuldy."
                 )
 
     
@@ -99,7 +100,7 @@ class CartDetailView(CartMixin, TemplateView):
 
   def get_context_data(self, **kwargs):
       context = super().get_context_data(**kwargs)
-      context["title"] = 'Gladius - Корзина'
+      context["title"] = 'Gladius - Sebet'
       
       cart = self.get_or_create_cart(self.request)
       # Optimized: fetch all needed data in one query
@@ -159,7 +160,7 @@ class CartRemoveView(CartMixin, View):
         # Invalidate cart cache after removal
         cart.invalidate_cache()
 
-        message = f'Удален {product_name} из вашей корзины.'
+        message = f'{product_name} sebediňizden aýyryldy.'
 
         if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
             # AJAX? Send JSON back to JS with updated totals

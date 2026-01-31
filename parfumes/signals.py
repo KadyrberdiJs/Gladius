@@ -6,7 +6,9 @@ from parfumes.models import SIZE_MULTIPLIERS, Product, ProductVariant, Category
 
 
 @receiver(post_save, sender=Product)
-def create_variants(sender, instance, created, **kwargs):
+def create_variants(sender, instance, created, raw=False, **kwargs):
+  if raw:
+      return
   if created:
     sizes = [10, 20, 30, 50] # Matches SIZE_CHOICES
     for size in sizes:

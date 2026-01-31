@@ -62,10 +62,10 @@ class CatalogView(ListView):
       category_titles = cache.get('category_titles')
       if category_titles is None:
           category_titles = {
-              'all': {'title': 'Все парфюмы', 'page_title': 'Полный каталог ароматов'},
-              'universal': {'title': 'Универсальные парфюмы', 'page_title': 'Универсальные ароматы'},
-              'men': {'title': 'Мужские парфюмы', 'page_title': 'Мужские ароматы'},
-              'women': {'title': 'Женские парфюмы', 'page_title': 'Женские ароматы'},
+              'all': {'title': 'Ähli duhylar', 'page_title': 'Ähli duhylar katalogy'},
+              'universal': {'title': 'Uniwersal duhylar', 'page_title': 'Uniwersal duhylar'},
+              'men': {'title': 'Erkek duhylar', 'page_title': 'Erkekler üçin duhylar'},
+              'women': {'title': 'Zenan duhylar', 'page_title': 'Zenanlar üçin duhylar'},
           }
           cache.set('category_titles', category_titles, 600)  # 10 minutes
       

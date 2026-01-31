@@ -20,7 +20,7 @@
 			  method='GET' id='sortForm'>	 
 				 <select class="form-select form-select-sm luxury-select"
 				 name='sort_by' id='sortSelect'>
-				 <option value="" disabled {% if not request.GET.sort_by %}selected{% endif %} hidden>Süzgüçler</option>
+				 <option value="" disabled {% if not request.GET.sort_by %}selected{% endif %} hidden>Filter</option>
 					 <option value="relevant"
 					 {% if request.GET.sort_by == 'relevant' %}selected{% endif %}>
 					 Adatça

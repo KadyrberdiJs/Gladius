@@ -29,13 +29,13 @@ class UserLoginView(LoginView):
       if user:
         auth.login(self.request, user)
 
-        messages.success(self.request, f'{user.username} Вы вошли в аккаунт')
+        messages.success(self.request, f'{user.username}, siz hasaba girdiňiz')
         
         return HttpResponseRedirect(self.get_success_url())
   
   def get_context_data(self, **kwargs):
       context = super().get_context_data(**kwargs)
-      context["title"] = 'Gladius - Авторизация'
+      context["title"] = 'Gladius - Içeri girmek'
       return context
 
 
@@ -52,13 +52,13 @@ class UserRegisterView(CreateView):
           form.save()
           auth.login(self.request, user)
         
-       messages.success(self.request, f'{user.username} Вы успешно зарегистрировались')
+       messages.success(self.request, f'{user.username}, siz üstünlikli hasaba alyndyňyz')
 
        return HttpResponseRedirect(self.success_url)
    
    def get_context_data(self, **kwargs):
        context = super().get_context_data(**kwargs)
-       context["title"] = 'Gladius - Регистрация'
+       context["title"] = 'Gladius - Hasaba alynmak'
        return context
 
 
@@ -71,11 +71,11 @@ class UserProfileView(LoginRequiredMixin,UpdateView,):
       return self.request.user
    
    def form_valid(self, form):
-       messages.success(self.request, 'Профиль успешно обновлён')
+       messages.success(self.request, 'Profil üstünlikli täzelendi')
        return super().form_valid(form)
    
    def form_invalid(self, form):
-       messages.error(self.request, 'Произошла ошибка')
+       messages.error(self.request, 'Ýalňyşlyk ýüze çykdy')
        return super().form_invalid(form)
    
    def get_context_data(self, **kwargs):
@@ -108,7 +108,7 @@ class UserProfileView(LoginRequiredMixin,UpdateView,):
            for order in orders
        ]
         
-       context["title"] = 'Gladius - Кабинет'
+       context["title"] = 'Gladius - Şahsy otag'
        context["orders_data"] = orders_data
        return context
 
@@ -116,5 +116,5 @@ class UserProfileView(LoginRequiredMixin,UpdateView,):
 @login_required
 def logout(request):
    auth.logout(request)
-   messages.success(request, 'Вы успешно вышли с аккаунта')
+   messages.success(request, 'Siz hasapdan üstünlikli çykdyňyz')
    return redirect(reverse('main:index'))

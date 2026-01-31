@@ -28,7 +28,7 @@ class CreateOrderView(LoginRequiredMixin, FormView):
       cart = Cart.objects.filter(user=user).first()
       
       if not cart:
-        messages.error(self.request, 'Корзина пуста!')
+        messages.error(self.request, 'Sebet boş!')
         return redirect('order:create_order')
       
       cart_items = cart.items.select_related(
@@ -43,7 +43,7 @@ class CreateOrderView(LoginRequiredMixin, FormView):
       )
       
       if not cart_items.exists():
-        messages.error(self.request, 'Корзина пуста!')
+        messages.error(self.request, 'Sebet boş!')
         return redirect('order:create_order')
 
       # Use transaction for atomicity
@@ -77,7 +77,7 @@ class CreateOrderView(LoginRequiredMixin, FormView):
         cart.invalidate_cache()
         cart.delete()
 
-      messages.success(self.request, "Заказ оформлен!")
+      messages.success(self.request, "Sargyt kabul edildi!")
       return redirect("user:profile")
       
     except ValidationError as e:
@@ -85,10 +85,10 @@ class CreateOrderView(LoginRequiredMixin, FormView):
       return redirect('order:create_order')
     
   def form_invalid(self, form):
-    messages.error(self.request, 'Заполните все обязательные поля!')
+    messages.error(self.request, 'Ähli hökmany meýdanlary dolduryň!')
     return redirect('order:create_order')
     
   def get_context_data(self, **kwargs):
       context = super().get_context_data(**kwargs)
-      context["title"] = 'Оформление заказа'
+      context["title"] = 'Sargyt etmek'
       return context
