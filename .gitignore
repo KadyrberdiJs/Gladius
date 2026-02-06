@@ -7,6 +7,7 @@ __pycache__/
 # Virtual environment
 venv/
 env/
+.env
 
 # Django stuff
 *.log
@@ -23,3 +24,7 @@ media/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Docker
+.dockerignore
+docker-compose.override.yml
