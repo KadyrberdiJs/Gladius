@@ -8,11 +8,17 @@ ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['your-production-domain.com']
 
 
 DATABASES = {
-    'default': dj_database_url.config(
-        # Replace this value with your local database's connection string.
-        default='postgresql://postgres:postgres@localhost:5432/mysite',
-        conn_max_age=600
-    )
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.environ.get('DB_NAME'),
+        'USER': os.environ.get('DB_USER'),
+        'PASSWORD': os.environ.get('DB_PASSWORD'),
+        'HOST': os.environ.get('DB_HOST'),
+        'PORT': os.environ.get('DB_PORT'),
+        'OPTIONS': {
+            'sslmode': 'require',  # Neon requires SSL!
+        },
+    }
 }
 
 SESSION_ENGINE = 'django.contrib.sessions.backends.cached_db'
