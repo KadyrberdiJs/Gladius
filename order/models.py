@@ -4,15 +4,6 @@ from parfumes.models import Product
 from user.models import User
 
 
-class OrderItemQueryset(models.QuerySet):
-  
-  def get_total_items(self):
-    return sum(item.quantity for item in self.orderitem_set.all())
-
-  def get_total_price(self):
-    return sum(item.price * item.quantity for item in self.orderitem_set.all())  
-
-
 
 class Order(models.Model):
     user = models.ForeignKey(to=User, on_delete=models.SET_DEFAULT, blank=True, null=True, verbose_name="Пользователь", default=None)

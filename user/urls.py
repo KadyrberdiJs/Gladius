@@ -1,14 +1,12 @@
 from django.urls import path
-
-from gladius import settings
-from django.conf.urls.static import static
-from . import views
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from .apis import UserRegisterApi, UserProfileApi
 
 app_name = 'user'
 
 urlpatterns = [
-    path('login/', views.UserLoginView.as_view(), name='login'),
-    path('register/', views.UserRegisterView.as_view(), name='register'),
-    path('profile/', views.UserProfileView.as_view(), name='profile'),
-    path('logout/', views.logout, name='logout'),
+    path('login/', TokenObtainPairView.as_view(), name='login'),
+    path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('register/', UserRegisterApi.as_view(), name='register'),
+    path('profile/', UserProfileApi.as_view(), name='profile'),
 ]

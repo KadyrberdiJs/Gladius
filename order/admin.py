@@ -63,4 +63,5 @@ class OrderAdmin(admin.ModelAdmin):
         "status",
         "is_paid",
     )
+    list_select_related = ("user",)
     inlines = (OrderItemTabulareAdmin,)

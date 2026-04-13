@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 from cart.models import Cart, CartItem
-from cart.views import AddToCartView, CartDetailView
+
 
 
 @admin.register(Cart)

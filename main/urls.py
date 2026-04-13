@@ -1,8 +1,8 @@
 from django.urls import path
-from . import views
+from .apis import HomeApi
 
 app_name = 'main'
 
 urlpatterns = [
-    path('', views.HomeView.as_view(), name='index'),
+    path('', HomeApi.as_view(), name='index'),
 ]
